@@ -244,3 +244,17 @@ _Nothing recorded yet._
 | U.RICO-T170 | 2026-11-17 | chore | closed | Crash recovery: commit the per-member .agent/commands/*.md catalog left uncommitted by the session crash | — |
 | U.RICO-T171 | 2026-11-17 | docs | closed | Update USER_STORIES.md | — |
 | U.RICO-T172 | 2026-11-18 | chore | closed | Remove PerformanceTestRunInfo.json, PerformanceTestRunSettings.json | — |
+| U.RICO-T173 | 2026-11-24 | fix | open | Hunt Unity.Rea.Ricochet for real bugs (rooms, input, saves, edge cases) against docs/RECONSTRUCTION.md and fix every confirmed one without changing gameplay (owner rule: fix bugs only); any fix too big for this session goes to its own fix task under Room parity fixes | — |
+| U.RICO-T174 | 2026-11-26 | feature | open | Unity.Rea.Ricochet: adopt (or confirm) the shared run menu over deploy-lib.ps1 Publish-Unity, run Redeploy, and confirm the Development (Debug) and Release Windows players land and start at R:\MindAttic\Apps\Unity.Rea.Ricochet\Debug and \Release; repoint anything in the repo still naming an old build path. Outcome: both players exist under R: and launch | — |
+| U.RICO-T175 | 2026-11-27 | chore | open | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: Unity.Rea.Ricochet, Unity.Rea.Chain, Unity.Rea.Hare, Unity.Rea.Overworld, Unity.Rea.QuickDuel, Unity.Rea.Incognito, Unity.Rea.ProjectVania | — |
+| U.RICO-T176 | 2026-11-27 | feature | open | Every room of gmlricochet plays as the original in the built player, verified by a real play-through | — |
+| U.RICO-T177 | 2026-11-27 | feature | open | Fix the rooms and confirmed bugs that differ from the original | — |
+| U.RICO-T178 | 2026-11-27 | feature | open | A working -autowalk and a full end-to-end play-through recorded in RECONSTRUCTION | — |
+| U.RICO-T179 | 2026-11-27 | feature | open | Host and join by IP or by code over Unity Relay (BIBLE product promise) | — |
+| U.RICO-T180 | 2026-11-27 | feature | open | The project is linked to a Unity Cloud project with Relay on | — |
+| U.RICO-T181 | 2026-11-27 | feature | open | Join by code works between two built players | — |
+| U.RICO-T182 | 2026-11-27 | feature | open | Players deployed on R:, CI running, owner sign-off | — |
+| U.RICO-T183 | 2026-11-27 | feature | open | Debug and Release players deploy to R:\MindAttic\Apps and launch | — |
+| U.RICO-T184 | 2026-11-27 | feature | open | CI runs the Unity suites and build once the license secret exists | — |
+| U.RICO-T185 | 2026-11-27 | feature | open | The owner plays the Release player end to end | — |
+| U.RICO-T186 | 2026-11-27 | chore | open | OWNER ACTION, not for agents: play the Release player from R:\MindAttic\Apps\Unity.Rea.Ricochet\Release end to end (menu, players, a match, endgame recap) and sign off the faithful-port milestone, or file what is wrong | — |
