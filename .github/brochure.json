@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "Ricochet",
+  "kind": "game",
+  "tagline": "Bank the shot. Land it before they land one on you.",
+  "summary": "Turn-based bounce-shot artillery for up to eight tanks, human or AI: a faithful Unity 6 rebuild of the 2013 GameMaker game Ricochet, with the one thing the original never had, real networked multiplayer.",
+  "pitchTitle": "Artillery where the walls do the aiming",
+  "pitch": [
+    "Every round of Ricochet lays out a fresh random level from 80 shapes, drops every tank at a random spot, and hands out turns. On yours, turn your barrel a degree at a time, read the dotted preview of where the shell will bank, and fire. There is no power meter: a shell flies at constant speed until its bounces run out, so the whole game is angles, walls and nerve.",
+    "Six weapons and six items keep it from settling into a pattern. Cannon, laser, shotgun, grenade with a fuse you set, railgun and a vortex you detonate mid-flight; extra bounces, a shield wall, a shrink ray, a teleporter, aim assist and a redirector, with crates dropping onto the level during play. A hit scores 100, every bounce 25, and time in the air counts too.",
+    "The original passed one keyboard around one machine. This rebuild keeps its play exactly and adds what it never could: host a match, have friends join by IP, and let the server decide every shot, with a lobby, votes to start, restart, kick or pause, and a grace period that holds a dropped player's seat."
+  ],
+  "audience": [
+    { "title": "Friends who want a party game", "text": "Up to eight tanks in one match, mixing people and computer opponents, on one network." },
+    { "title": "Artillery-game fans", "text": "If you grew up on Worms or Scorched Earth, this is the trick-shot version where geometry beats raw power." },
+    { "title": "Solo players", "text": "AI opponents with their own names and skill levels pick their shots the way the original's AI did." },
+    { "title": "Unity developers", "text": "A complete, server-authoritative turn-based game on Netcode for GameObjects, with an engine-free Core and data-driven rules." }
+  ],
+  "features": [
+    { "title": "Random levels every round", "text": "The original's 80 shapes are laid out fresh each round, with a random backdrop, music track and optional fog of war." },
+    { "title": "Preview the bank", "text": "A dotted line shows where the shot will bounce before you commit, so a brilliant five-wall shot is a plan, not luck." },
+    { "title": "Six weapons", "text": "Cannon, laser, shotgun, grenade with a 1-3 fuse, railgun, and a vortex you set off in flight." },
+    { "title": "Six items and supply crates", "text": "Extra bounce, shield wall, shrink ray, teleporter, aim assist and redirector, with crates falling onto the level as you play." },
+    { "title": "Scoring that rewards style", "text": "100 for a hit, 25 for each bounce and 5 for each tenth of a second in the air. First to the goal stands on the endgame podium." },
+    { "title": "A full match setup", "text": "Choose players, colours, shapes, rotation, overlap, goal, turn time and bounces, then add AI opponents with their own skill." },
+    { "title": "Seven announcers", "text": "On-air personalities with their own recorded welcome, cheer and heckle lines and portraits." },
+    { "title": "Real multiplayer", "text": "Host or join by IP, a lobby, server authority over every shot, votes, and reconnects that keep a dropped player's seat." },
+    { "title": "Keyboard and gamepad", "text": "Every action has keyboard, mouse and gamepad bindings, and your MindAttic profile keeps your name, colour, sound, bindings and last match setup." }
+  ],
+  "stepsTitle": "Your turn",
+  "steps": [
+    { "title": "Pick your tool", "text": "Cycle weapon and item; set a grenade's fuse if you need one." },
+    { "title": "Line it up", "text": "Turn the barrel a degree at a time and watch the dotted preview bank off the shapes and the border." },
+    { "title": "Fire, or move", "text": "Fire the shot, use an item, or drive to a better spot and give up the shot for this turn." },
+    { "title": "Last tank standing", "text": "The last tank alive takes the round; first to the goal takes the match." }
+  ],
+  "quickstart": {
+    "title": "Open it in Unity",
+    "text": "Needs Unity 6000.4.3f1 and Git LFS. Clone the MindAttic Unity kit beside the game, then open `Assets/Rea.Ricochet/Game.unity` and press Play.",
+    "lang": "powershell",
+    "code": "git lfs install\ngit clone https://github.com/mindattic/Unity.Rea.Ricochet\ngit clone https://github.com/mindattic/Unity.Multiplayer\ngit clone https://github.com/mindattic/MindAttic.Components\ngit clone https://github.com/mindattic/Unity.Shared"
+  },
+  "stack": ["Unity 6", "C#", "Netcode for GameObjects", ".NET 10", "NUnit"],
+  "ecosystem": {
+    "text": [
+      "Ricochet is one of MindAttic's Unity.Rea games: faithful Unity 6 resurrections of older prototypes, rebuilt with an engine-free tested Core and rules as validated data, keeping the original's play and fixing only its bugs.",
+      "It writes no networking, menu framework or settings code of its own. Netcode, the front end, lobby, votes and reconnects come from Unity.Multiplayer, the UI widgets from MindAttic.Components, and profiles and settings from Unity.Shared."
+    ],
+    "related": [
+      { "name": "Unity.Multiplayer", "text": "Netcode, lobby, votes and reconnects" },
+      { "name": "MindAttic.Components", "text": "The UI widgets behind every menu" },
+      { "name": "Unity.Shared", "text": "Player profiles and settings" },
+      { "name": "Unity.Rea.QuickDuel", "text": "A one-keypress samurai reaction duel" }
+    ]
+  },
+  "status": {
+    "stage": "Active development",
+    "headline": "Every room rebuilt; play-through verification under way",
+    "text": "Every room and system of the original is rebuilt and checked against its source, and hosting and joining by IP work. Still to come: a scripted play-through compared screen by screen with the original, Join by code over Unity Relay, Unity tests in CI, and deployed Windows players.",
+    "milestone": "A faithful, playable Windows release: every room verified by play, online by IP and by code, players deployed."
+  },
+  "callToAction": "Line up the impossible shot"
+}
