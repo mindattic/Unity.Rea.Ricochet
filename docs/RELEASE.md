@@ -34,12 +34,9 @@ tanks), with real networked multiplayer in place of the original's hotseat rooms
 | 700 | U.RICO-T182 Windows release | Deployed players, CI, owner sign-off | U.RICO-T183 Players on R: (790), U.RICO-T184 Unity CI gate (780), U.RICO-T185 Owner sign-off (770) |
 
 ## 5. Out of scope (not before this milestone)
-- Every gameplay "spike" behind a data flag (power meter, smart AI, map room, wild vortex, 16 seats, even shotgun,
-  bouncing teleporter, aim assist, ...): they stay off by default and get no further work. The owner rule forbids
-  changing the gameplay.
-- New weapons, items, maps, modes or AI behaviour not in the original.
-- The kit menu layout over the live arena (U.RICO-T85 spike); the original's rooms stay.
-- Mobile, console or store builds.
+Nothing is merely deferred: MS-49 is the finished product (`docs/SPEC.md` §7). The permanent exclusions (the gameplay
+spikes behind data flags, anything the original did not have, the kit menu layout over the arena, mobile, console and
+store builds) are on the spec's **Never in the product** list, §2.2.
 
 ## 6. Current verified state
 - Every room and system of the original is built; RECONSTRUCTION §7 is the room-by-room record (U.RICO-T161, T163).
@@ -50,3 +47,5 @@ tanks), with real networked multiplayer in place of the original's hotseat rooms
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/RECONSTRUCTION/tickets; Legion vote: Approve, plurality quorum reached, 5/9 voters answered, all Approve; no dissent (the rest had no provider key).
 - Triage: 9 open (besides this job ticket U.RICO-T175) -> done 0, duplicate 0, wont-do 0, kept 9 (U.RICO-T173 bughunt reworded to a bounded fix-bugs-only task; U.RICO-T62 left untouched, in progress); new tasks 1 (owner sign-off).
+- 2026-11-30 — MAT-T360 consolidation: 20 open → done 0, superseded 0, wont-do 0, kept 20; spec: built 36, active 10,
+  next milestones 0 stories (MS-49 is the finished product). The complete product is in `docs/SPEC.md` (MAT-T379).

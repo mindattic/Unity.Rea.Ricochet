@@ -7,6 +7,10 @@ passing one keyboard around one machine.
 
 ![Unity](https://img.shields.io/badge/unity-6000.4-black) ![Netcode for GameObjects](https://img.shields.io/badge/netcode-2.x-blue) ![.NET](https://img.shields.io/badge/dotnet-10-512BD4) ![Status](https://img.shields.io/badge/status-built%2C%20verification%20pending-yellow)
 
+## Scope
+
+The complete product, every epic, feature and story built or still to build, is written down in [SPEC.md](SPEC.md), mirrored one to one in the ticket tree. The current finish line is [RELEASE.md](RELEASE.md): milestone MS-49, the faithful playable port with online play, which is also the finished product.
+
 ## What it is
 
 Every room and system of the original is rebuilt and checked against its source (the parity record is
