@@ -10,6 +10,7 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+A **product** in `docs/ECOSYSTEM.md` (Games): a Unity.Rea faithful port; owner rule: fix bugs only, never change the gameplay.
 A faithful Unity 6 rebuild of the 2013 GameMaker game *Ricochet*: turn-based bounce-shot artillery for human and AI
 tanks, aimed off the level's shapes and the border, with real networked multiplayer (host, join by IP or by code) in
 place of the original's one shared keyboard. It is for the owner and friends who want the original back, playable
@@ -93,7 +94,7 @@ and its legacy story (named in brackets) is marked done in USER_STORIES.md.
 ### E4. Faithful port — U.RICO-T176 — MS-49
 Every room of gmlricochet plays as the original in the built player, verified by a real play-through.
 
-#### F4.1 Room parity fixes — U.RICO-T177 — MS-49
+#### F4.1 Room parity with the original — U.RICO-T177 — MS-49
 - **S4.1.1 Splash room on black** — U.RICO-T167 — MS-49. As a player, the studio splash is drawn on the original's
   bg_black, not the silver room colour. Acceptance: given the Release player, when it starts, then the splash stage
   sits on black as `rooms/splashscreen.room.gmx` does.
@@ -114,7 +115,7 @@ Every room of gmlricochet plays as the original in the built player, verified by
 ### E5. Online play — U.RICO-T179 — MS-49 (carries legacy U.RICO-US-NET1)
 Host and join by IP or by code over Unity Relay (BIBLE product promise).
 
-#### F5.1 Unity Cloud Relay link — U.RICO-T180 — MS-49
+#### F5.1 Relay service connected — U.RICO-T180 — MS-49
 - **S5.1.1 Project linked with Relay** — U.RICO-T62 — MS-49. OWNER ACTION: link the project to a Unity Cloud project
   with Relay on. Acceptance: Project Settings > Services shows the linked project and Relay enabled.
 
@@ -125,11 +126,11 @@ Host and join by IP or by code over Unity Relay (BIBLE product promise).
 ### E6. Windows release — U.RICO-T182 — MS-49
 Players deployed on R:, CI running, owner sign-off. This is the polish-and-release epic of the finished product.
 
-#### F6.1 Players on R: — U.RICO-T183 — MS-49
+#### F6.1 Installed Windows players — U.RICO-T183 — MS-49
 - **S6.1.1 Debug and Release players deployed** — U.RICO-T174 — MS-49. Acceptance: `run.ps1 -Redeploy` puts both
   players under `R:\MindAttic\Apps\Unity.Rea.Ricochet` and both launch.
 
-#### F6.2 Unity CI gate — U.RICO-T184 — MS-49 (carries legacy U.RICO-US-STD8)
+#### F6.2 Every push verified — U.RICO-T184 — MS-49 (carries legacy U.RICO-US-STD8)
 - **S6.2.1 License secret** — U.RICO-T164 — MS-49. OWNER ACTION: add the UNITY_LICENSE secret so CI runs the
   EditMode, PlayMode and Windows build jobs. Acceptance: a push runs the unity job green.
 
@@ -144,6 +145,7 @@ Players deployed on R:, CI running, owner sign-off. This is the polish-and-relea
 - Verification is build-only for agents; the owner's play-through and the harness prove parity.
 
 ## 6. Interfaces and dependencies
+- Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): engine kits: Unity.Shared (profiles, settings, headless mode) and Unity.Multiplayer (online host and join); shipping: the shared run menu. Installed players require Unity.Shared's stable package (MAU-T25); online play requires Unity.Multiplayer release 3 (UM-T98).
 - Uses Unity.Multiplayer (net front end, Relay, votes), Unity.Shared (profiles, settings, launcher), MindAttic
   Components (UI), MindAttic.Media.Capture (screens), the shared run menu in MindAttic.Agency's deploy-lib.
 - Source of truth: the original GameMaker project gmlricochet, recorded in RECONSTRUCTION.md. Nothing consumes it.
@@ -156,3 +158,4 @@ Players deployed on R:, CI running, owner sign-off. This is the polish-and-relea
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, RECONSTRUCTION, the code and the ticket history; 36 built legacy stories filed as closed tickets | MAT-T379 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 4 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 7 requires added (2 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |
