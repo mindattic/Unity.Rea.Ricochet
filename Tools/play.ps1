@@ -2,13 +2,13 @@
 .SYNOPSIS
     Launches a playable Unity.Rea.Ricochet for development, muted.
 .DESCRIPTION
-    Starts Build/Ricochet/Ricochet.exe (building it with Tools/build.ps1 first when it is missing or -Build is
-    given) with MINDATTIC_CLI_MUTED=1 and -muted, so a CLI or agent launching the game never plays sound. The mute
+    Starts the Development player at R:\MindAttic\Apps\Unity.Rea.Ricochet\Debug\Unity.Rea.Ricochet.exe (building it
+    with Tools/build.ps1, the run menu's Redeploy, first when it is missing or -Build is given) with MINDATTIC_CLI_MUTED=1 and -muted, so a CLI or agent launching the game never plays sound. The mute
     is Unity.Shared's session mute: it lasts for this run only and never changes the player's saved settings.json.
     Pass -Sound to launch with audio. Any other arguments go to the player (for example -screen-fullscreen 0).
     The player's log is Logs/play.log.
 .PARAMETER Build
-    Rebuild the player with Tools/build.ps1 before launching.
+    Redeploy both players with Tools/build.ps1 before launching.
 .PARAMETER Sound
     Launch with audio (no MINDATTIC_CLI_MUTED, no -muted).
 .PARAMETER Wait
@@ -28,7 +28,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$exe = Join-Path $root 'Build/Ricochet/Ricochet.exe'
+$exe = 'R:\MindAttic\Apps\Unity.Rea.Ricochet\Debug\Unity.Rea.Ricochet.exe'
 $log = Join-Path $root 'Logs/play.log'
 
 if ($Build -or -not (Test-Path $exe)) {

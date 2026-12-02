@@ -79,8 +79,9 @@ Every binding can be changed on the Controls screen; a rebind is kept in your pr
 
 ### A built player
 
-`powershell -File Tools/build.ps1` builds `Build/Ricochet/Ricochet.exe` in Unity batch mode (the Editor must be closed; the
-log is `Logs/deploy.log`). `powershell -File Tools/play.ps1` launches it, building it first when missing or with `-Build`,
+`run.bat` (or `powershell -File Tools/build.ps1`, the same as `.\run.ps1 -Redeploy`) builds the Development and Release
+players into `R:\MindAttic\Apps\Unity.Rea.Ricochet\Debug` and `\Release` (`Unity.Rea.Ricochet.exe`) in Unity batch mode (the
+Editor must be closed; each log is `unity-build.log` in its folder). `powershell -File Tools/play.ps1` launches the Debug player, building it first when missing or with `-Build`,
 **muted by default** (`-muted` and `MINDATTIC_CLI_MUTED=1` for that run only, so a CLI or agent never plays sound; the
 player's saved volumes are untouched). Add `-Sound` for audio.
 

@@ -1,6 +1,6 @@
-// A bare development build of the standalone Windows player (U.RICO-T71): no icon, product-settings polish or release
-// checklist, just enough for Tools/play.ps1 to launch a playable Ricochet -- muted by default, so a CLI or agent starting
-// the game never plays sound. Tools/run.ps1 runs this in batch mode:
+// A bare build of the standalone Windows player (U.RICO-T71) into the project's Build/ folder, for CI's game-ci
+// builder (buildMethod in .github/workflows/ci.yml). Local players are built by the run menu (run.ps1 -Redeploy, or
+// Tools/build.ps1) into R:\MindAttic\Apps\Unity.Rea.Ricochet\{Debug,Release}, which Tools/play.ps1 launches:
 // Unity -batchmode -quit -projectPath . -executeMethod Rea.Ricochet.Tooling.RicochetBuild.BuildWindows
 using System.IO;
 using System.Linq;
