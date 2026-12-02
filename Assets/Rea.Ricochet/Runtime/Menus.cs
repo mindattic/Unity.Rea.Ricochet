@@ -33,6 +33,8 @@ namespace Rea.Ricochet
 {
     public static class Menus
     {
+        private static readonly System.Random s_randomNameDice = new System.Random();
+
         /// <summary>
         /// The players room: the local player's name (and a way to change it and the colour), then the AI opponents, their
         /// skill and the aim assists, and the Start button that goes on to the game (<paramref name="next"/>, when given, labelled
@@ -85,7 +87,7 @@ namespace Rea.Ricochet
             });
             s.AddButton("Random names", () =>
             {
-                setup.UseRandomNames(new System.Random());
+                setup.UseRandomNames(s_randomNameDice);
                 s.Clear();
                 BuildOpponents(s, setup);
             });
