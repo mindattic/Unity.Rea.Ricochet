@@ -35,9 +35,12 @@ namespace Rea.Ricochet.Core.Menu
 
         public const int StepsPerSecond = 60;
 
-        /// <summary>Both rooms' colour (12632256: silver); splashscreen has no background, startup_credits scrolls
-        /// bg_titlescreen under it (StartupCredits.FloorOffset).</summary>
+        /// <summary>Both rooms' colour (12632256: silver), under their own background: splashscreen's bg_black
+        /// (visible, tiled; U.RICO-T167) and startup_credits' scrolling bg_titlescreen (StartupCredits.FloorOffset).</summary>
         public const int RoomColourRgb = 0xC0C0C0;
+
+        /// <summary>splashscreen.room.gmx's own background: bg_black, visible and tiled under the card, picture and words.</summary>
+        public const string SplashBackground = "bg_black";
 
         /// <summary>The room's middle, where obj_lotus_card, obj_lotus_card_picture, obj_lotus_card_top and obj_line_emitter put themselves.</summary>
         public static readonly RoomSpot Middle = new RoomSpot(RoomWidth / 2, RoomHeight / 2);

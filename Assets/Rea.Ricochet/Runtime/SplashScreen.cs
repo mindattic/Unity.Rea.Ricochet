@@ -145,7 +145,9 @@ namespace Rea.Ricochet
             _creditsRoot = Group("Startup credits");
             _creditsRoot.gameObject.SetActive(false);
 
-            // splashscreen: the spotlight, the card and its trembling copy, the picture, the falling lines, the frame, the words.
+            // splashscreen: bg_black tiled under everything else (the room's own background; U.RICO-T167), then the
+            // spotlight, the card and its trembling copy, the picture, the falling lines, the frame, the words.
+            BuildSplashBackground();
             _card = new LotusCard(_dice);
             _reveal = new SplashReveal(_dice);
             _pulse = new SpotlightPulse(SplashRoom.SpotlightMinAlpha, SplashRoom.SpotlightMaxAlpha, SplashRoom.SpotlightRate);
@@ -340,6 +342,23 @@ namespace Rea.Ricochet
                     _note.maxVisibleCharacters = _credits.Typing.Shown;
                 }
             }
+        }
+
+        // splashscreen.room.gmx: bg_black, visible and tiled, standing still under the card, picture and words.
+        private void BuildSplashBackground()
+        {
+            Sprite black = GameArt.Background(SplashRoom.SplashBackground);
+            if (black == null)
+            {
+                return;
+            }
+
+            RectTransform rect = Group("Splash background", _splashRoot);
+            Image image = rect.gameObject.AddComponent<Image>();
+            image.sprite = black;
+            image.type = Image.Type.Tiled;
+            image.raycastTarget = false;
+            rect.SetAsFirstSibling();
         }
 
         // bg_titlescreen, tiled: two copies side by side, shifted right by the room's own scroll (StartupCredits.FloorOffset),

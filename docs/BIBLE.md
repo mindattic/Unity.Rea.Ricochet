@@ -840,7 +840,7 @@ obj_creditsimage, obj_fade_splashscreen and obj_fade_credits.
   `Runtime/SplashScreen`, Core's `Core/Menu/Splash.cs`). Each room leaves through the black curtain (Room fades). The front
   end's menus stay hidden, the jukebox waits and the pointer is hidden (`GameCursor.HiddenByRoom`) until the title is up.
   A headless process and a bot skip both rooms.
-- **Splash**: on silver, sfx_tech loops as the room's music; spr_lotus_card_noborder stands at the room's middle with a
+- **Splash**: on bg_black (U.RICO-T167), sfx_tech loops as the room's music; spr_lotus_card_noborder stands at the room's middle with a
   second copy trembling a pixel every 2 steps toward a spot up to 6 px off; spr_spotlight pulses at (960, 712); spr_beach
   comes up on the card 0.008 alpha every 5 steps with sfx_startup, flickering (hidden, nudged up to 4 px, now and then
   spr_ryan, now and then one of sfx_static1-6) less as more of it shows, while faint black lines (0.3 alpha) fall down the
