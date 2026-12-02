@@ -13,8 +13,9 @@
 // depth -4) frames it all. 200 steps after it is whole, or at once on a key or a click, it is finished, and the room's
 // curtain (obj_fade_splashscreen) goes to black for startup_credits.
 //
-// startup_credits: obj_creditsimage's spr_creditsimage at (960, 576), and obj_startup_credits' note in red outlined in black
-// (fnt_score) centred at room_height - 60. The music stops (audio_stop_music) and the pointer is hidden (obj_mouse.visible =
+// startup_credits: on bg_titlescreen, tiled and scrolling 1 px right a step (hspeed 1, as TitleLetters scrolls mainmenu's
+// floor; U.RICO-T168), obj_creditsimage's spr_creditsimage at (960, 576), and obj_startup_credits' note in red outlined in
+// black (fnt_score) centred at room_height - 60. The music stops (audio_stop_music) and the pointer is hidden (obj_mouse.visible =
 // false). After 600 steps, or at once on a click or any key but F1 and F12, the curtain (obj_fade_credits) goes to black and
 // on. The rebuild's note is this project's own, typed out as obj_typewriter typed (a character every 2 steps, sfx_type_quiet
 // on every second one). See docs/BIBLE.md, "Splash and startup credits", for what was fixed and what is not carried.
@@ -34,7 +35,8 @@ namespace Rea.Ricochet.Core.Menu
 
         public const int StepsPerSecond = 60;
 
-        /// <summary>Both rooms' colour (12632256: silver); neither has a background.</summary>
+        /// <summary>Both rooms' colour (12632256: silver); splashscreen has no background, startup_credits scrolls
+        /// bg_titlescreen under it (StartupCredits.FloorOffset).</summary>
         public const int RoomColourRgb = 0xC0C0C0;
 
         /// <summary>The room's middle, where obj_lotus_card, obj_lotus_card_picture, obj_lotus_card_top and obj_line_emitter put themselves.</summary>
@@ -450,6 +452,12 @@ namespace Rea.Ricochet.Core.Menu
 
         /// <summary>Steps since the room opened.</summary>
         public int Steps => _steps;
+
+        /// <summary>
+        /// How far the room's bg_titlescreen floor has scrolled right (room pixels), tiled under the picture at the same
+        /// rate (hspeed 1 a step) TitleLetters.FloorOffset scrolls mainmenu's floor (U.RICO-T168).
+        /// </summary>
+        public double FloorOffset => _steps * Rea.Ricochet.Core.Art.TitleLetters.FloorScrollPerStep;
 
         /// <summary>True from the step the curtain is to go to black.</summary>
         public bool Leaving { get; private set; }

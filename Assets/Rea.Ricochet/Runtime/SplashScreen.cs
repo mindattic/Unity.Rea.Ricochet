@@ -1,6 +1,7 @@
 // U.RICO-T57: the splash and the startup credits, the original's splashscreen and startup_credits rooms, before the title.
 // Core's SplashRoom, LotusCard, SplashReveal and StartupCredits say what each room step holds; this draws it on a canvas
-// of its own (the 1920 x 1080 room fitted to the window, on the rooms' silver), plays the sounds they ask for, and takes
+// of its own (the 1920 x 1080 room fitted to the window, on the rooms' silver, bg_titlescreen scrolling under the startup
+// credits picture; U.RICO-T168), plays the sounds they ask for, and takes
 // the keys and clicks: on the splash the first finishes the picture, on the credits any key but F1 and F12 (or a click,
 // or a pad's button) goes on. Each room leaves through the black curtain (ScreenFade.Cover: obj_fade_splashscreen,
 // obj_fade_credits), and the title comes up out of black after. While it is up the front end's menus stay hidden, the
@@ -54,6 +55,7 @@ namespace Rea.Ricochet
 
         private StartupCredits _credits;
         private TextMeshProUGUI _note;
+        private RectTransform[] _creditsFloors;
 
         /// <summary>The rooms on screen now (null when none).</summary>
         public static SplashScreen Instance { get; private set; }
@@ -156,8 +158,9 @@ namespace Rea.Ricochet
             Words(_splashRoot, "By line", SplashRoom.ByLine, GmlFonts.Score, Color.white, SplashRoom.ByLineY);
             Words(_splashRoot, "Author line", SplashRoom.AuthorLine, GmlFonts.Impact, Color.white, SplashRoom.AuthorLineY);
 
-            // startup_credits: the credits picture and the note, typed out.
+            // startup_credits: bg_titlescreen tiled and scrolling under the picture and the note, typed out (U.RICO-T168).
             _credits = new StartupCredits();
+            BuildCreditsFloor();
             Placed(_creditsRoot, "Credits image", SplashRoom.CreditsImage, SplashRoom.CreditsImageSpot.X, SplashRoom.CreditsImageSpot.Y);
             _note = Words(_creditsRoot, "Note", _credits.Typing.Text, GmlFonts.Score, ToColor(SplashRoom.NoteColourRgb), SplashRoom.NoteY);
             _note.maxVisibleCharacters = 0;
@@ -329,10 +332,54 @@ namespace Rea.Ricochet
 
                 DrawLines();
             }
-            else if (_stage == Stage.Credits && _note != null)
+            else if (_stage == Stage.Credits)
             {
-                _note.maxVisibleCharacters = _credits.Typing.Shown;
+                DrawCreditsFloor();
+                if (_note != null)
+                {
+                    _note.maxVisibleCharacters = _credits.Typing.Shown;
+                }
             }
+        }
+
+        // bg_titlescreen, tiled: two copies side by side, shifted right by the room's own scroll (StartupCredits.FloorOffset),
+        // the same wraparound TitleBackdrop uses for mainmenu's floor.
+        private void BuildCreditsFloor()
+        {
+            Sprite floor = GameArt.Background(MenuLooks.RoomBackground);
+            if (floor == null)
+            {
+                return;
+            }
+
+            _creditsFloors = new RectTransform[2];
+            for (int i = 0; i < 2; i++)
+            {
+                RectTransform rect = Group("Credits floor", _creditsRoot);
+                Image image = rect.gameObject.AddComponent<Image>();
+                image.sprite = floor;
+                image.raycastTarget = false;
+                _creditsFloors[i] = rect;
+            }
+        }
+
+        private void DrawCreditsFloor()
+        {
+            if (_creditsFloors == null)
+            {
+                return;
+            }
+
+            float shift = (float)(_credits.FloorOffset % SplashRoom.RoomWidth);
+            float width = SplashRoom.RoomWidth;
+            ShiftFloor(_creditsFloors[0], shift);
+            ShiftFloor(_creditsFloors[1], shift - width);
+        }
+
+        private static void ShiftFloor(RectTransform floor, float x)
+        {
+            floor.offsetMin = new Vector2(x, 0f);
+            floor.offsetMax = new Vector2(x, 0f);
         }
 
         // obj_static_line: a black line the card's width at 0.3 alpha (draw_line in the default colour).
