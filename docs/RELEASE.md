@@ -14,15 +14,15 @@ tanks), with real networked multiplayer in place of the original's hotseat rooms
 
 ## 2. The milestone: Unity.Rea.Ricochet faithful port {#milestone}
 - **Milestone:** MS-49, "Unity.Rea.Ricochet faithful playable port"
-- **Published means:** Development and Release Windows players at `R:\MindAttic\Apps\Unity.Rea.Ricochet\{Debug,Release}`
+- **Published means:** one Release Windows player at `<Release folder>\Unity.Rea.Ricochet\`
   (internal; not on a store).
 - **The natural stopping point:** every room of gmlricochet plays as the original did in the built player (verified
-  by a real play-through, not by reading code), online play works by IP and by code, and the players are deployed.
+  by a real play-through, not by reading code), online play works by IP and by code, and the Release player is deployed.
   The owner rule holds: resurrect the original faithfully, fix bugs only, never change the gameplay.
 
 ## 3. Done when (acceptance checks)
-1. build — `run.ps1 -Redeploy` builds both Windows players clean on main.
-2. exists — `R:\MindAttic\Apps\Unity.Rea.Ricochet\Release` holds a player that launches.
+1. build — `run.ps1 -Redeploy` (or /release) builds the Release Windows player clean on main.
+2. exists — `<Release folder>\Unity.Rea.Ricochet` holds a player that launches.
 3. harness — the `-autowalk` play-through reaches every room and RECONSTRUCTION §7 records no open gap.
 4. signoff — the owner plays a match end to end (menu, players, a match, endgame recap).
 
@@ -31,7 +31,7 @@ tanks), with real networked multiplayer in place of the original's hotseat rooms
 |---|---|---|---|
 | 900 | U.RICO-T176 Faithful port | Room parity and a verified play-through | U.RICO-T177 Room parity fixes (990), U.RICO-T178 Parity play-through (980) |
 | 800 | U.RICO-T179 Online play | Join by code over Unity Relay | U.RICO-T180 Unity Cloud Relay link (890), U.RICO-T181 Join by code (880) |
-| 700 | U.RICO-T182 Windows release | Deployed players, CI, owner sign-off | U.RICO-T183 Players on R: (790), U.RICO-T184 Unity CI gate (780), U.RICO-T185 Owner sign-off (770) |
+| 700 | U.RICO-T182 Windows release | Deployed players, CI, owner sign-off | U.RICO-T183 Release player deployed (790), U.RICO-T184 Unity CI gate (780), U.RICO-T185 Owner sign-off (770) |
 
 ## 5. Out of scope (not before this milestone)
 Nothing is merely deferred: MS-49 is the finished product (`docs/SPEC.md` §7). The permanent exclusions (the gameplay
@@ -41,7 +41,7 @@ store builds) are on the spec's **Never in the product** list, §2.2.
 ## 6. Current verified state
 - Every room and system of the original is built; RECONSTRUCTION §7 is the room-by-room record (U.RICO-T161, T163).
 - The `-autowalk` player hook exists (U.RICO-T146) and its first run found three mismatches (T166–T168).
-- The shared run menu deploys to R: (a76cb25, MAT-T312).
+- The shared run menu deploys one flat Release player to `<Release folder>\Unity.Rea.Ricochet` (a76cb25, MAT-T312; Release-only since MAT-T550); it has not been redeployed there yet.
 - Online by IP works; by code waits on the Unity Cloud Relay link (U.RICO-T62, owner action, in progress).
 
 ## 7. Decision record

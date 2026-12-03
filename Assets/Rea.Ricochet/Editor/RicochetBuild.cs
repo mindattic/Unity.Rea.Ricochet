@@ -1,6 +1,6 @@
 // A bare build of the standalone Windows player (U.RICO-T71) into the project's Build/ folder, for CI's game-ci
 // builder (buildMethod in .github/workflows/ci.yml). Local players are built by the run menu (run.ps1 -Redeploy, or
-// Tools/build.ps1) into R:\MindAttic\Apps\Unity.Rea.Ricochet\{Debug,Release}, which Tools/play.ps1 launches:
+// Tools/build.ps1) into <Release folder>\Unity.Rea.Ricochet, which Tools/play.ps1 launches:
 // Unity -batchmode -quit -projectPath . -executeMethod Rea.Ricochet.Tooling.RicochetBuild.BuildWindows
 using System.IO;
 using System.Linq;

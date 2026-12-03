@@ -23,7 +23,7 @@ bugs only, never change the gameplay.
 - Every room, rule, weapon, item, hazard, announcer line, screen and asset of the original (RECONSTRUCTION.md §7).
 - Networked play on the Unity.Multiplayer kit: authority, reconnect, votes, host and join by IP or code over Relay.
 - The MindAttic Unity rebuild standard: engine-free Core, commands and events, data, Input System, URP, real UI.
-- Development and Release Windows players on `R:\MindAttic\Apps\Unity.Rea.Ricochet`, CI on a Unity license.
+- A Release Windows player at `<Release folder>\Unity.Rea.Ricochet` (Run Debug opens the project in the Unity Editor), CI on a Unity license.
 ### 2.2 Never in the product
 - Any gameplay change. The spikes behind data flags (power meter, smart AI, map room, wild vortex, 16 seats, even
   shotgun, bouncing teleporter, redirector to range, item effect first, per-map hazards, kit menu layout over the
@@ -124,11 +124,11 @@ Host and join by IP or by code over Unity Relay (BIBLE product promise).
   code. Acceptance: given two built players, when one hosts and the other enters the code, then both play the match.
 
 ### E6. Windows release — U.RICO-T182 — MS-49
-Players deployed on R:, CI running, owner sign-off. This is the polish-and-release epic of the finished product.
+Release player deployed, CI running, owner sign-off. This is the polish-and-release epic of the finished product.
 
 #### F6.1 Installed Windows players — U.RICO-T183 — MS-49
-- **S6.1.1 Debug and Release players deployed** — U.RICO-T174 — MS-49. Acceptance: `run.ps1 -Redeploy` puts both
-  players under `R:\MindAttic\Apps\Unity.Rea.Ricochet` and both launch.
+- **S6.1.1 Release player deployed** — U.RICO-T174 — MS-49. Acceptance: `run.ps1 -Redeploy` puts the
+  Release player at `<Release folder>\Unity.Rea.Ricochet` and it launches.
 
 #### F6.2 Every push verified — U.RICO-T184 — MS-49 (carries legacy U.RICO-US-STD8)
 - **S6.2.1 License secret** — U.RICO-T164 — MS-49. OWNER ACTION: add the UNITY_LICENSE secret so CI runs the
