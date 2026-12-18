@@ -117,6 +117,11 @@ namespace Rea.Ricochet
             {
                 StartCoroutine(RunAutowalk(frontEnd));
             }
+            else if (Tour.Requested)
+            {
+                // U.RICO-T250: --tour plays the game by itself for filming, room after room and match after match.
+                StartCoroutine(RunTour(frontEnd));
+            }
 
             // U.RICO-T52: the main menu's Start opens the Start screen (the title room's setup panel), whose Next is the
             // players room; in a game the players room stands on its own (the match vote follows it).
@@ -447,6 +452,80 @@ namespace Rea.Ricochet
             Debug.Log("[Autowalk] Done: screenshots in " + Autowalk.Folder);
         }
 
+        // U.RICO-T250: the tour. The rooms a visitor sees, each held long enough to read on film, then a one-round practice
+        // match against three AI with Tour playing the local seat through the on-screen controls, a pause and resume part
+        // way through, the endgame podium, and back to the main menu to go round again. The match is a clone of _setup, so
+        // nothing the tour picks is saved to the profile; Esc (Tour.Update) quits.
+        private IEnumerator RunTour(NetFrontEnd frontEnd)
+        {
+            Tour tour = Tour.Create();
+            yield return WaitFor(() => !SplashScreen.Showing, 30f, "the splash to finish", "Tour");
+            yield return new WaitForSecondsRealtime(4f);
+
+            while (frontEnd != null && frontEnd.MainMenu != null)
+            {
+                while (frontEnd.MainMenu.Current != null && frontEnd.MainMenu.Current != frontEnd.MainMenu.Root)
+                {
+                    frontEnd.MainMenu.Pop();
+                    yield return null;
+                }
+
+                yield return new WaitForSecondsRealtime(2f);
+                frontEnd.MainMenu.Push(MenuFlow.Title(Room.Setup), BuildSetupRoom);
+                yield return new WaitForSecondsRealtime(3f);
+                frontEnd.MainMenu.Push(MenuFlow.Title(Room.Players), BuildPlayersRoom);
+                yield return new WaitForSecondsRealtime(3f);
+                frontEnd.MainMenu.Pop();
+                frontEnd.MainMenu.Pop();
+                yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.Controls), Menus.BuildControls, 4f);
+                yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.HowToPlay), s => Menus.BuildHowToPlay(s), 5f);
+                yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.Credits), Menus.BuildCredits, 5f);
+
+                if (_lobby != null)
+                {
+                    MatchSetup practice = _setup.Clone();
+                    practice.AiCount = System.Math.Max(practice.AiCount, 3);
+                    practice.Goal = MatchSetup.OneRound;
+                    _ = _lobby.HostMatch(practice);
+                }
+
+                yield return WaitFor(() => frontEnd.State == FrontEndState.Lobby, 20f, "the lobby", "Tour");
+                yield return new WaitForSecondsRealtime(3f);
+                if (_arena != null && _lobby != null && _lobby.Pending != null)
+                {
+                    yield return WaitFor(() => _lobby.CanStart, 10f, "enough seats to start", "Tour");
+                    _arena.StartMatch(_lobby.Pending);
+                }
+
+                NetSession session = frontEnd.Session;
+                tour.Session = session;
+                yield return WaitFor(() => Turns.For(session) != null && Turns.For(session).MatchPhase == MatchPhase.Aiming, 45f, "the match to begin", "Tour");
+                yield return new WaitForSecondsRealtime(25f);
+                if (Turns.For(session) != null && Turns.For(session).MatchPhase != MatchPhase.GameOver)
+                {
+                    PauseMenu.TogglePause(session);
+                    yield return WaitFor(() => Turns.PausedIn(session), 10f, "the pause", "Tour");
+                    yield return new WaitForSecondsRealtime(3f);
+                    PauseMenu.TogglePause(session);
+                }
+
+                yield return WaitFor(() => Turns.For(session) == null || Turns.For(session).MatchPhase == MatchPhase.GameOver, 240f, "the match to end", "Tour");
+                yield return new WaitForSecondsRealtime(10f);
+                tour.Session = null;
+                frontEnd.Leave();
+                yield return WaitFor(() => frontEnd.State == FrontEndState.Menu, 20f, "the main menu", "Tour");
+            }
+        }
+
+        // The tour's visit to an off-menu room: open it, hold it for the camera, back out.
+        private static IEnumerator ShowOffMenuRoom(NetFrontEnd frontEnd, string title, System.Action<MenuScreen> build, float seconds)
+        {
+            frontEnd.MainMenu.Push(title, build);
+            yield return new WaitForSecondsRealtime(seconds);
+            frontEnd.MainMenu.Pop();
+            yield return new WaitForSecondsRealtime(0.5f);
+        }
+
         // Opens an off-menu room (controls, rebind, how to play, credits), screenshots it and pops it, the way a user
         // visiting it from the main menu and backing out would.
         private static IEnumerator CaptureOffMenuRoom(NetFrontEnd frontEnd, string title, System.Action<MenuScreen> build, string room)
@@ -460,7 +539,7 @@ namespace Rea.Ricochet
 
         // Waits for <paramref name="condition"/>, up to <paramref name="timeoutSeconds"/>; logs and moves on instead of
         // hanging the walk when it is never met (a build without the expected flow, or a match that never starts).
-        private static IEnumerator WaitFor(System.Func<bool> condition, float timeoutSeconds, string what)
+        private static IEnumerator WaitFor(System.Func<bool> condition, float timeoutSeconds, string what, string who = "Autowalk")
         {
             float deadline = Time.realtimeSinceStartup + timeoutSeconds;
             while (!condition() && Time.realtimeSinceStartup < deadline)
@@ -470,7 +549,7 @@ namespace Rea.Ricochet
 
             if (!condition())
             {
-                Debug.LogWarning("[Autowalk] Timed out waiting for " + what + ".");
+                Debug.LogWarning("[" + who + "] Timed out waiting for " + what + ".");
             }
         }
 

@@ -9,6 +9,7 @@ using Rea.Ricochet.Core.Menu;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 namespace Rea.Ricochet
@@ -19,6 +20,8 @@ namespace Rea.Ricochet
         private PointerEventData _pointer;
         private EventSystem _events;
         private Selectable _hovered;
+        private GameObject _selected;
+        private int _navigatedFrame = -100;
 
         /// <summary>The control under the pointer now (null for none), for tests.</summary>
         public Selectable Hovered => _hovered;
@@ -97,10 +100,58 @@ namespace Rea.Ricochet
             }
         }
 
+        /// <summary>
+        /// U.RICO-T250: the keys' and a gamepad's way through the same menus: the selection moved (sfx_flick, as the pointer
+        /// coming over it), a slider stepped (sfx_select), Submit pressed (the control's press cue) and Cancel / Back (sfx_blip).
+        /// </summary>
+        public void ObserveKeys(GameObject selected, bool moved, bool submitted, bool cancelled)
+        {
+            int frame = Time.frameCount;
+            if (moved)
+            {
+                _navigatedFrame = frame;
+            }
+
+            Selectable control = selected != null ? selected.GetComponent<Selectable>() : null;
+            if (selected != _selected)
+            {
+                _selected = selected;
+                if (frame - _navigatedFrame <= 1 && control != _hovered)
+                {
+                    GameAudio.Play(HoverCue(control));
+                }
+            }
+            else if (moved && (control is Slider || control is Scrollbar))
+            {
+                GameAudio.Play(SoundCue.Select);
+            }
+
+            if (submitted && control != null && control.isActiveAndEnabled)
+            {
+                SoundCue? cue = PressCue(control);
+                if (cue != null)
+                {
+                    PressedFrame = frame; // a screen change this frame has had its click (ScreenFade)
+                }
+
+                GameAudio.Play(cue);
+            }
+
+            if (cancelled)
+            {
+                GameAudio.Play(SoundCue.Blip);
+            }
+        }
+
         private void Update()
         {
-            Pointer pointer = Pointer.current;
             EventSystem events = EventSystem.current;
+            if (events != null && events.currentInputModule is InputSystemUIInputModule module)
+            {
+                ObserveKeys(events.currentSelectedGameObject, Pressed(module.move), Pressed(module.submit), Pressed(module.cancel));
+            }
+
+            Pointer pointer = Pointer.current;
             if (pointer == null || events == null)
             {
                 return;
@@ -129,5 +180,8 @@ namespace Rea.Ricochet
 
             Observe(under, pointer.press.wasPressedThisFrame, pointer.press.wasReleasedThisFrame);
         }
+
+        private static bool Pressed(InputActionReference reference) =>
+            reference != null && reference.action != null && reference.action.WasPressedThisFrame();
     }
 }

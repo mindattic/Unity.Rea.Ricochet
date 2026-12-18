@@ -155,6 +155,7 @@ namespace Rea.Ricochet
             else if (Showing)
             {
                 _stack.Close();
+                GameAudio.Play(SoundCue.Whoosh); // U.RICO-T250: the game resumes
             }
         }
 
@@ -208,6 +209,7 @@ namespace Rea.Ricochet
             {
                 _stack.Open();
                 _screen.MarkNavigationDirty();
+                GameAudio.Play(SoundCue.Hacktivated); // U.RICO-T250: the game pauses
             }
         }
 
