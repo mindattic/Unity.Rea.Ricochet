@@ -2,7 +2,7 @@
 # Unity.Rea.Ricochet
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/unity-rea-ricochet/)**
+[![Unity.Rea.Ricochet tour](https://mindattic.com/projects/unity-rea-ricochet/shots/unity-rea-ricochet-shot-00.jpg)](https://mindattic.com/projects/unity-rea-ricochet/)
 <!-- /mindattic:showcase -->
 
 Ricochet: turn-based bounce-shot artillery, rebuilt in Unity 6 from the 2013 GameMaker original, with real multiplayer via the MindAttic Unity kit.
