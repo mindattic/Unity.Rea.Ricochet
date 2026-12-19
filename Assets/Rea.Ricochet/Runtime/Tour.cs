@@ -37,6 +37,8 @@ namespace Rea.Ricochet
 
         public static Tour Create()
         {
+            // U.RICO-T251: the recorder takes focus; the tour keeps playing without it.
+            Application.runInBackground = true;
             var go = new GameObject("Tour");
             DontDestroyOnLoad(go);
             return go.AddComponent<Tour>();

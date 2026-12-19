@@ -454,14 +454,15 @@ namespace Rea.Ricochet
 
         // U.RICO-T250: the tour. The rooms a visitor sees, each held long enough to read on film, then a one-round practice
         // match against three AI with Tour playing the local seat through the on-screen controls, a pause and resume part
-        // way through, the endgame podium, and back to the main menu to go round again. The match is a clone of _setup, so
-        // nothing the tour picks is saved to the profile; Esc (Tour.Update) quits.
+        // way through, the endgame podium, and back to the main menu for the next match (the rooms only the first time). The
+        // match is a clone of _setup, so nothing the tour picks is saved to the profile; Esc (Tour.Update) quits.
         private IEnumerator RunTour(NetFrontEnd frontEnd)
         {
             Tour tour = Tour.Create();
             yield return WaitFor(() => !SplashScreen.Showing, 30f, "the splash to finish", "Tour");
             yield return new WaitForSecondsRealtime(4f);
 
+            bool roomsShown = false;
             while (frontEnd != null && frontEnd.MainMenu != null)
             {
                 while (frontEnd.MainMenu.Current != null && frontEnd.MainMenu.Current != frontEnd.MainMenu.Root)
@@ -471,15 +472,19 @@ namespace Rea.Ricochet
                 }
 
                 yield return new WaitForSecondsRealtime(2f);
-                frontEnd.MainMenu.Push(MenuFlow.Title(Room.Setup), BuildSetupRoom);
-                yield return new WaitForSecondsRealtime(3f);
-                frontEnd.MainMenu.Push(MenuFlow.Title(Room.Players), BuildPlayersRoom);
-                yield return new WaitForSecondsRealtime(3f);
-                frontEnd.MainMenu.Pop();
-                frontEnd.MainMenu.Pop();
-                yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.Controls), Menus.BuildControls, 4f);
-                yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.HowToPlay), s => Menus.BuildHowToPlay(s), 5f);
-                yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.Credits), Menus.BuildCredits, 5f);
+                if (!roomsShown)
+                {
+                    roomsShown = true;
+                    frontEnd.MainMenu.Push(MenuFlow.Title(Room.Setup), BuildSetupRoom);
+                    yield return new WaitForSecondsRealtime(3f);
+                    frontEnd.MainMenu.Push(MenuFlow.Title(Room.Players), BuildPlayersRoom);
+                    yield return new WaitForSecondsRealtime(3f);
+                    frontEnd.MainMenu.Pop();
+                    frontEnd.MainMenu.Pop();
+                    yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.Controls), Menus.BuildControls, 4f);
+                    yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.HowToPlay), s => Menus.BuildHowToPlay(s), 5f);
+                    yield return ShowOffMenuRoom(frontEnd, MenuFlow.Title(Room.Credits), Menus.BuildCredits, 5f);
+                }
 
                 if (_lobby != null)
                 {
@@ -491,12 +496,14 @@ namespace Rea.Ricochet
 
                 yield return WaitFor(() => frontEnd.State == FrontEndState.Lobby, 20f, "the lobby", "Tour");
                 yield return new WaitForSecondsRealtime(3f);
-                if (_arena != null && _lobby != null && _lobby.Pending != null)
+                if (_lobby != null && _lobby.Pending != null)
                 {
                     yield return WaitFor(() => _lobby.CanStart, 10f, "enough seats to start", "Tour");
-                    _arena.StartMatch(_lobby.Pending);
                 }
 
+                // U.RICO-T251: press the lobby's Start, as the host would, so the front end leaves the lobby for the game and
+                // LobbyRoom starts the match it carried (starting the arena directly left the lobby screen up over the match).
+                frontEnd.StartGame();
                 NetSession session = frontEnd.Session;
                 tour.Session = session;
                 yield return WaitFor(() => Turns.For(session) != null && Turns.For(session).MatchPhase == MatchPhase.Aiming, 45f, "the match to begin", "Tour");
