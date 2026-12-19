@@ -460,7 +460,9 @@ namespace Rea.Ricochet
         private IEnumerator RunTour(NetFrontEnd frontEnd)
         {
             Tour tour = Tour.Create();
-            yield return WaitFor(() => !SplashScreen.Showing, 30f, "the splash to finish", "Tour");
+            // U.RICO-T252: wait for the title itself, not the splash: the splash only opens a frame after this starts, so
+            // "the splash is done" held at once and the title came up after the tour's Start, over every match.
+            yield return WaitFor(() => _title != null && _title.Showing, 90f, "the title", "Tour");
             yield return new WaitForSecondsRealtime(4f);
             // U.RICO-T251: the title's Start, as a visitor would press it; the title draws over everything until then.
             if (_title != null)
