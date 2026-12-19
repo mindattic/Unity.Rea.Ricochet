@@ -23,6 +23,7 @@ namespace Rea.Ricochet
 
         private Arena _arena;
         private LobbyRoom _lobby;
+        private TitleScreen _title;
         private readonly MatchSetup _setup = new MatchSetup(); // what the start-match vote proposes: the players, map and settings rooms' choices
         private MatchSetup _saved; // what the profile holds now (UR-T41), so an unchanged setup is not written again
 
@@ -216,7 +217,7 @@ namespace Rea.Ricochet
                 return;
             }
 
-            TitleScreen.Show(frontEnd, Application.version, () =>
+            _title = TitleScreen.Show(frontEnd, Application.version, () =>
             {
                 if (frontEnd.MainMenu != null)
                 {
@@ -461,6 +462,11 @@ namespace Rea.Ricochet
             Tour tour = Tour.Create();
             yield return WaitFor(() => !SplashScreen.Showing, 30f, "the splash to finish", "Tour");
             yield return new WaitForSecondsRealtime(4f);
+            // U.RICO-T251: the title's Start, as a visitor would press it; the title draws over everything until then.
+            if (_title != null)
+            {
+                _title.Dismiss();
+            }
 
             bool roomsShown = false;
             while (frontEnd != null && frontEnd.MainMenu != null)
@@ -507,6 +513,7 @@ namespace Rea.Ricochet
                 NetSession session = frontEnd.Session;
                 tour.Session = session;
                 yield return WaitFor(() => Turns.For(session) != null && Turns.For(session).MatchPhase == MatchPhase.Aiming, 45f, "the match to begin", "Tour");
+                float matchBegan = Time.realtimeSinceStartup;
                 yield return new WaitForSecondsRealtime(25f);
                 if (Turns.For(session) != null && Turns.For(session).MatchPhase != MatchPhase.GameOver)
                 {
@@ -516,7 +523,8 @@ namespace Rea.Ricochet
                     PauseMenu.TogglePause(session);
                 }
 
-                yield return WaitFor(() => Turns.For(session) == null || Turns.For(session).MatchPhase == MatchPhase.GameOver, 240f, "the match to end", "Tour");
+                yield return WaitFor(() => Turns.For(session) == null || Turns.For(session).MatchPhase == MatchPhase.GameOver,
+                    Mathf.Max(0f, Tour.MatchSeconds - (Time.realtimeSinceStartup - matchBegan)), "the match to end", "Tour");
                 yield return new WaitForSecondsRealtime(10f);
                 tour.Session = null;
                 frontEnd.Leave();

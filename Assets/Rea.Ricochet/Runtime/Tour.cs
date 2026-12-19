@@ -24,6 +24,9 @@ namespace Rea.Ricochet
         /// <summary>Seconds it holds on target, the preview drawn, before it fires.</summary>
         public const float HoldSeconds = 0.8f;
 
+        /// <summary>The longest the tour stays in one match, in seconds from its first turn, before it leaves for the next.</summary>
+        public static float MatchSeconds { get; set; } = 90f;
+
         private readonly System.Random _dice = new System.Random();
         private AiPlan _plan;
         private float _turnStarted = -1f;
